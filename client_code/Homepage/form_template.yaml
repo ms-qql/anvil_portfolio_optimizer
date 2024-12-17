@@ -1,0 +1,171 @@
+components:
+- components:
+  - components:
+    - layout_properties: {full_width_row: true, grid_position: 'WLQREH,MSOTNH'}
+      name: price_plot
+      properties: {height: 355, interactive: true, spacing_above: small, spacing_below: small, tooltip: '', visible: true}
+      type: Plot
+    - layout_properties: {full_width_row: true, grid_position: 'YWWYDJ,WFXVTP'}
+      name: strategy_plot
+      properties: {height: 450, interactive: true, spacing_above: small, spacing_below: small, tooltip: '', visible: true}
+      type: Plot
+    - layout_properties: {full_width_row: true, grid_position: 'HXUXPA,LYFKQQ'}
+      name: backtest_equity_plot
+      properties: {height: 450, interactive: true, spacing_above: small, spacing_below: small, tooltip: '', visible: true}
+      type: Plot
+    layout_properties:
+      col_widths: {}
+      full_width_row: true
+      grid_position: ADVYGS,QZJAVB
+    name: card_1_copy_3
+    properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+    type: ColumnPanel
+  - components:
+    - layout_properties: {full_width_row: false, grid_position: 'MXNLBD,YSHJDI'}
+      name: label_11
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Menu, tooltip: '', underline: false, visible: true}
+      type: Label
+    - layout_properties: {grid_position: 'HLFMSP,EXPCJV'}
+      name: label_2
+      properties: {text: Start date (day/month/year)}
+      type: Label
+    - layout_properties: {grid_position: 'HLFMSP,DYFRAH'}
+      name: start_day_drop_down
+      properties: {include_placeholder: true, placeholder: '1'}
+      type: DropDown
+    - layout_properties: {grid_position: 'HLFMSP,UYXKKX'}
+      name: start_month_drop_down
+      properties: {include_placeholder: true, placeholder: '1'}
+      type: DropDown
+    - layout_properties: {grid_position: 'HLFMSP,ZYDRTO'}
+      name: start_year_drop_down
+      properties: {include_placeholder: true, placeholder: '2024'}
+      type: DropDown
+    - layout_properties: {grid_position: 'DMFSXT,EUXCEZ'}
+      name: label_4
+      properties: {bold: true, text: Algo Params}
+      type: Label
+    - layout_properties: {grid_position: 'PEDVLJ,QRKIDD'}
+      name: label_5
+      properties: {text: 'Min. peak height:'}
+      type: Label
+    - layout_properties: {grid_position: 'PEDVLJ,QFLDMF'}
+      name: min_peak_text_box
+      properties: {text: '35'}
+      type: TextBox
+    - layout_properties: {grid_position: 'PEDVLJ,IKVVHY'}
+      name: label_6
+      properties: {text: 'Vert. Distance:'}
+      type: Label
+    - layout_properties: {grid_position: 'PEDVLJ,LTMTIQ'}
+      name: vert_dist_text_box
+      properties: {text: '0'}
+      type: TextBox
+    - layout_properties: {grid_position: 'RYXTMS,PPYSGB'}
+      name: label_7
+      properties: {text: 'Peak Distance:'}
+      type: Label
+    - layout_properties: {grid_position: 'RYXTMS,LHOVEJ'}
+      name: peak_dist_text_box
+      properties: {text: '5'}
+      type: TextBox
+    - layout_properties: {grid_position: 'RYXTMS,QZXBCE'}
+      name: label_8
+      properties: {text: 'Peak Width:'}
+      type: Label
+    - layout_properties: {grid_position: 'RYXTMS,XDTJTK'}
+      name: peak_width_text_box
+      properties: {text: '0'}
+      type: TextBox
+    - layout_properties: {grid_position: 'JISTXB,EYEJLT'}
+      name: label_9
+      properties: {text: 'Peak Prominence:'}
+      type: Label
+    - layout_properties: {grid_position: 'JISTXB,ROMQPC'}
+      name: peak_prominence_text_box
+      properties: {text: '8'}
+      type: TextBox
+    - layout_properties: {grid_position: 'JISTXB,OTGXEB'}
+      name: label_10
+      properties: {text: 'Smooth Factor:'}
+      type: Label
+    - layout_properties: {grid_position: 'JISTXB,ULDMYW'}
+      name: smooth_factor_text_box
+      properties: {text: '40'}
+      type: TextBox
+    - layout_properties: {grid_position: 'SUBRMK,UIUTOS'}
+      name: label_12
+      properties: {text: 'Rewind:'}
+      type: Label
+    - layout_properties: {grid_position: 'SUBRMK,IYSBTB'}
+      name: rewind_text_box
+      properties: {text: '0'}
+      type: TextBox
+    - layout_properties: {grid_position: 'TAPCSF,UYTHEL'}
+      name: autodate_check_box
+      properties: {checked: true, text: Use Autodate}
+      type: CheckBox
+    - layout_properties: {grid_position: 'TAPCSF,VWDQRK'}
+      name: filter_double_extremes_check_box
+      properties: {checked: true, text: Filter Double Extremes}
+      type: CheckBox
+    - layout_properties: {grid_position: 'YZCERV,CDISIY'}
+      name: label_13
+      properties: {bold: true, text: Asset}
+      type: Label
+    - layout_properties: {grid_position: 'YZCERV,VHKJPG'}
+      name: asset_drop_down
+      properties: {include_placeholder: true, placeholder: BTC}
+      type: DropDown
+    - event_bindings: {click: update_graphs_button_click}
+      layout_properties: {full_width_row: false, grid_position: 'AXALFZ,JCIMPH'}
+      name: update_graphs_button
+      properties: {align: full, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: large, spacing_below: small, text: Update Graphs, tooltip: '', underline: false, visible: true}
+      type: Button
+    - event_bindings: {click: autoload_button_click}
+      layout_properties: {grid_position: 'NTKUGG,CMVORC'}
+      name: autoload_button
+      properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Autoload Laevitas, tooltip: '', underline: false, visible: true}
+      type: Button
+    - event_bindings: {click: test_button_click}
+      layout_properties: {grid_position: 'DBDUFO,VLMXAF'}
+      name: test_button
+      properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Test, tooltip: '', underline: false, visible: true}
+      type: Button
+    - event_bindings: {click: backtest_button_click}
+      layout_properties: {grid_position: 'FMFSST,WBDUOH'}
+      name: backtest_button
+      properties: {align: full, role: primary-color, text: Perform Backtest}
+      type: Button
+    - event_bindings: {click: check_trade_button_click}
+      layout_properties: {grid_position: 'YXAPGA,AUIUHX'}
+      name: check_trade_button
+      properties: {align: full, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: secondary-color, spacing_above: small, spacing_below: small, text: Short Trade, tooltip: '', underline: false, visible: true}
+      type: Button
+    - event_bindings: {click: long_trade_button_click}
+      layout_properties: {grid_position: 'YXAPGA,AEQMOO'}
+      name: long_trade_button
+      properties: {align: full, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: raised, spacing_above: small, spacing_below: small, text: Long Trade, tooltip: '', underline: false, visible: true}
+      type: Button
+    layout_properties: {full_width_row: true, grid_position: 'ADVYGS,IAAZBL'}
+    name: card_4
+    properties: {col_widths: '{}', role: card}
+    type: ColumnPanel
+  layout_properties: {slot: default}
+  name: content_panel
+  properties: {col_widths: '{"IAAZBL":10,"QZJAVB":30}'}
+  type: ColumnPanel
+- layout_properties: {slot: nav-right}
+  name: navbar_links
+  properties: {}
+  type: FlowPanel
+- layout_properties: {grid_position: 'PIBJBJ,HAYUWA', slot: title}
+  name: label_1
+  properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Matrix6_DEV, tooltip: '', underline: false, visible: true}
+  type: Label
+container:
+  data_bindings:
+  - {code: 'self.item[''name'']', property: tag}
+  properties: {html: '@theme:standard-page.html'}
+  type: HtmlTemplate
+is_package: true

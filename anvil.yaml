@@ -1,0 +1,193 @@
+allow_embedding: false
+correct_dependency_ids: {}
+db_schema:
+  risk_mgmt:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: asset
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: sl
+      type: number
+    - admin_ui: {order: 2, width: 200}
+      name: trailing_sl
+      type: number
+    server: full
+    title: risk_mgmt
+  stats:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 105}
+      name: user
+      type: string
+    - admin_ui: {order: 1, width: 107}
+      name: asset
+      type: string
+    - admin_ui: {order: 2, width: 134}
+      name: position
+      type: number
+    - admin_ui: {order: 3, width: 148}
+      name: invest_ratio
+      type: number
+    - admin_ui: {order: 4, width: 140}
+      name: collateral
+      type: number
+    - admin_ui: {order: 5, width: 158}
+      name: unrealised_profits
+      type: number
+    - admin_ui: {order: 6, width: 160}
+      name: realised_profits
+      type: number
+    - admin_ui: {order: 7, width: 167}
+      name: avg_open_price
+      type: number
+    - admin_ui: {order: 8, width: 150}
+      name: price
+      type: number
+    server: full
+    title: stats_Matrix_BTC_4h
+  trade_execution:
+    client: search
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: user
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: asset
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      name: price
+      type: number
+    - admin_ui: {order: 3, width: 200}
+      name: target_pos
+      type: number
+    - admin_ui: {order: 4, width: 200}
+      name: current_pos
+      type: number
+    - admin_ui: {order: 5, width: 200}
+      name: trade_direction
+      type: string
+    - admin_ui: {order: 6, width: 200}
+      name: market_order
+      type: bool
+    - admin_ui: {order: 7, width: 200}
+      name: trail_stop
+      type: number
+    - admin_ui: {order: 8, width: 200}
+      name: subaccount
+      type: string
+    server: full
+    title: trade_execution
+  trade_execution_open:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: user
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: asset
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      name: price
+      type: number
+    - admin_ui: {order: 3, width: 200}
+      name: target_pos
+      type: number
+    - admin_ui: {order: 4, width: 200}
+      name: current_pos
+      type: number
+    - admin_ui: {order: 5, width: 200}
+      name: trade_direction
+      type: string
+    - admin_ui: {order: 6, width: 200}
+      name: market_order
+      type: bool
+    - admin_ui: {order: 7, width: 200}
+      name: trail_stop
+      type: number
+    server: full
+    title: trade_execution_open
+  trade_list:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 173}
+      name: date_trade
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: close
+      type: number
+    - admin_ui: {order: 2, width: 160}
+      name: long_trigger
+      type: bool
+    - admin_ui: {order: 3, width: 154}
+      name: short_trigger
+      type: bool
+    - admin_ui: {order: 4, width: 161}
+      name: trade_status
+      type: number
+    - admin_ui: {order: 5, width: 200}
+      name: date_now
+      type: string
+    server: full
+    title: trade_list
+  trade_status:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: in_trade
+      type: number
+    - admin_ui: {order: 1, width: 200}
+      name: user
+      type: string
+    server: full
+    title: trade_status
+  user_invests:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: user
+      type: string
+    - admin_ui: {width: 200}
+      name: invest_long
+      type: number
+    - admin_ui: {width: 200}
+      name: invest_short
+      type: number
+    - admin_ui: {order: 3, width: 200}
+      name: bitmex
+      type: bool
+    - admin_ui: {order: 4, width: 200}
+      name: bitget
+      type: bool
+    - admin_ui: {order: 5, width: 200}
+      name: okx
+      type: bool
+    - admin_ui: {order: 6, width: 200}
+      name: bybit
+      type: bool
+    server: full
+    title: user_invests
+dependencies: []
+metadata: {logo_img: 'asset:icon bot.png', title: Matrix6_DEV}
+name: Clone of Matrix6_DEV
+package_name: Trading_Dashboard
+renamed: true
+runtime_options:
+  client_version: '3'
+  server_spec: {base: python310-standard}
+  server_version: python3-full
+  version: 2
+scheduled_tasks: []
+services:
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/tables.yml
+- client_config: {allow_signup: true, confirm_email: true, enable_automatically: true, use_email: true}
+  server_config: {user_table: users}
+  source: /runtime/services/anvil/users.yml
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/anvil/email.yml
+startup_form: Homepage
+uplink_visible: true
