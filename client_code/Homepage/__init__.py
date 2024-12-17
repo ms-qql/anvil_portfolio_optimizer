@@ -25,8 +25,10 @@ class Homepage(HomepageTemplate):
     self.start_month_drop_down.items = month_list
     self.start_year_drop_down.items = year_list_start   
     self.asset_drop_down.items = asset_list      
-    #anvil.server.call('create_tables') # Only needed, if there are new tables      
+    #anvil.server.call('create_tables') # Only needed, if there are new tables   
     self.image_pie_chart.source = anvil.server.call('plot_weights')    
+    self.image_frontier.source = anvil.server.call('plot_frontier')        
+    self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets')   
 
 
   # -------------- Own support functions ----------------------------------  
