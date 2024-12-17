@@ -1,18 +1,10 @@
 components:
 - components:
   - components:
-    - layout_properties: {full_width_row: true, grid_position: 'WLQREH,MSOTNH'}
-      name: price_plot
-      properties: {height: 355, interactive: true, spacing_above: small, spacing_below: small, tooltip: '', visible: true}
-      type: Plot
-    - layout_properties: {full_width_row: true, grid_position: 'YWWYDJ,WFXVTP'}
-      name: strategy_plot
-      properties: {height: 450, interactive: true, spacing_above: small, spacing_below: small, tooltip: '', visible: true}
-      type: Plot
-    - layout_properties: {full_width_row: true, grid_position: 'HXUXPA,LYFKQQ'}
-      name: backtest_equity_plot
-      properties: {height: 450, interactive: true, spacing_above: small, spacing_below: small, tooltip: '', visible: true}
-      type: Plot
+    - layout_properties: {full_width_row: true, grid_position: 'PJPAOA,LJSXXB'}
+      name: image_pie_chart
+      properties: {}
+      type: Image
     layout_properties:
       col_widths: {}
       full_width_row: true
