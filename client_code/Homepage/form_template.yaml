@@ -161,7 +161,7 @@ components:
   type: FlowPanel
 - layout_properties: {grid_position: 'PIBJBJ,HAYUWA', slot: title}
   name: label_1
-  properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Matrix6_DEV, tooltip: '', underline: false, visible: true}
+  properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Portfolio Optimizer, tooltip: '', underline: false, visible: true}
   type: Label
 container:
   data_bindings:

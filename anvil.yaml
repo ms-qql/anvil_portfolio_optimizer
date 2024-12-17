@@ -169,8 +169,8 @@ db_schema:
     server: full
     title: user_invests
 dependencies: []
-metadata: {logo_img: 'asset:icon bot.png', title: Matrix6_DEV}
-name: Clone of Matrix6_DEV
+metadata: {logo_img: 'asset:icon bot.png', title: Portfolio Optimizer_DEV}
+name: Portfolio Optimizer
 package_name: Trading_Dashboard
 renamed: true
 runtime_options:
