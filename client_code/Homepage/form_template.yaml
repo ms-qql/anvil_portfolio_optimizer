@@ -1,21 +1,17 @@
 components:
 - components:
   - components:
-    - layout_properties: {full_width_row: true, grid_position: 'PJPAOA,LJSXXB'}
-      name: image_pie_chart
-      properties: {display_mode: zoom_to_fill, height: 473.88885498046875}
-      type: Image
-    - layout_properties: {full_width_row: false, grid_position: 'BDMSCQ,NYBEPO'}
+    - layout_properties: {grid_position: 'GVUBOV,XRBACO'}
       name: image_report
-      properties: {display_mode: zoom_to_fill, height: 1644.4443969726562}
+      properties: {display_mode: zoom_to_fill, height: 2404.7777404785156}
       type: Image
-    - layout_properties: {full_width_row: true, grid_position: 'ARPXAE,RTWFDY'}
+    - layout_properties: {full_width_row: false, grid_position: 'ARPXAE,RTWFDY'}
       name: image_frontier
-      properties: {display_mode: zoom_to_fill, height: 547.111083984375}
+      properties: {display_mode: fill_width, height: 685.6666259765625}
       type: Image
-    - layout_properties: {full_width_row: true, grid_position: 'YGWPRH,VFLFFN'}
+    - layout_properties: {full_width_row: false, grid_position: 'YGWPRH,VFLFFN'}
       name: image_frontier_assets
-      properties: {display_mode: zoom_to_fill, height: 450.22216796875}
+      properties: {display_mode: fill_width, height: 508.4443359375}
       type: Image
     layout_properties:
       col_widths: {}
@@ -39,79 +35,51 @@ components:
       type: DropDown
     - layout_properties: {grid_position: 'HLFMSP,UYXKKX'}
       name: start_month_drop_down
-      properties: {include_placeholder: true, placeholder: '1'}
+      properties: {include_placeholder: true, placeholder: '9'}
       type: DropDown
     - layout_properties: {grid_position: 'HLFMSP,ZYDRTO'}
       name: start_year_drop_down
-      properties: {include_placeholder: true, placeholder: '2024'}
+      properties: {include_placeholder: true, placeholder: '2021'}
       type: DropDown
     - layout_properties: {grid_position: 'DMFSXT,EUXCEZ'}
       name: label_4
-      properties: {bold: true, text: Algo Params}
+      properties: {bold: true, text: Graphs}
       type: Label
-    - layout_properties: {grid_position: 'PEDVLJ,QRKIDD'}
-      name: label_5
-      properties: {text: 'Min. peak height:'}
-      type: Label
-    - layout_properties: {grid_position: 'PEDVLJ,QFLDMF'}
-      name: min_peak_text_box
-      properties: {text: '35'}
-      type: TextBox
-    - layout_properties: {grid_position: 'PEDVLJ,IKVVHY'}
-      name: label_6
-      properties: {text: 'Vert. Distance:'}
-      type: Label
-    - layout_properties: {grid_position: 'PEDVLJ,LTMTIQ'}
-      name: vert_dist_text_box
-      properties: {text: '0'}
-      type: TextBox
-    - layout_properties: {grid_position: 'RYXTMS,PPYSGB'}
-      name: label_7
-      properties: {text: 'Peak Distance:'}
-      type: Label
-    - layout_properties: {grid_position: 'RYXTMS,LHOVEJ'}
-      name: peak_dist_text_box
-      properties: {text: '5'}
-      type: TextBox
-    - layout_properties: {grid_position: 'RYXTMS,QZXBCE'}
-      name: label_8
-      properties: {text: 'Peak Width:'}
-      type: Label
-    - layout_properties: {grid_position: 'RYXTMS,XDTJTK'}
-      name: peak_width_text_box
-      properties: {text: '0'}
-      type: TextBox
-    - layout_properties: {grid_position: 'JISTXB,EYEJLT'}
-      name: label_9
-      properties: {text: 'Peak Prominence:'}
-      type: Label
-    - layout_properties: {grid_position: 'JISTXB,ROMQPC'}
-      name: peak_prominence_text_box
-      properties: {text: '8'}
-      type: TextBox
-    - layout_properties: {grid_position: 'JISTXB,OTGXEB'}
-      name: label_10
-      properties: {text: 'Smooth Factor:'}
-      type: Label
-    - layout_properties: {grid_position: 'JISTXB,ULDMYW'}
-      name: smooth_factor_text_box
-      properties: {text: '40'}
-      type: TextBox
-    - layout_properties: {grid_position: 'SUBRMK,UIUTOS'}
-      name: label_12
-      properties: {text: 'Rewind:'}
-      type: Label
-    - layout_properties: {grid_position: 'SUBRMK,IYSBTB'}
-      name: rewind_text_box
-      properties: {text: '0'}
-      type: TextBox
-    - layout_properties: {grid_position: 'TAPCSF,UYTHEL'}
-      name: autodate_check_box
-      properties: {checked: true, text: Use Autodate}
-      type: CheckBox
     - layout_properties: {grid_position: 'TAPCSF,VWDQRK'}
-      name: filter_double_extremes_check_box
-      properties: {checked: true, text: Filter Double Extremes}
+      name: show_report_check_box
+      properties: {checked: true, text: Show Report}
+      type: CheckBox
+    - layout_properties: {grid_position: 'TAPCSF,ZINYDQ'}
+      name: show_frontier_check_box
+      properties: {checked: false, text: Show Frontier}
+      type: CheckBox
+    - layout_properties: {grid_position: 'XLYBYK,QVRNHU'}
+      name: label_3
+      properties: {bold: true, text: Strategies}
+      type: Label
+    - layout_properties: {grid_position: 'QATMFI,WHQYWG'}
+      name: bier_check_box
+      properties: {text: BIER}
+      type: CheckBox
+    - layout_properties: {grid_position: 'QATMFI,LGSYNW'}
+      name: deribit_check_box
+      properties: {text: Deribit}
+      type: CheckBox
+    - layout_properties: {grid_position: 'WKBQGY,TCICEC'}
+      name: er_check_box
+      properties: {checked: true, text: Easy Rider}
+      type: CheckBox
+    - layout_properties: {grid_position: 'WKBQGY,MXWBYW'}
+      name: golden_gate_check_box
+      properties: {text: Golden Gate}
+      type: CheckBox
+    - layout_properties: {grid_position: 'BUPSKQ,RGRARD'}
+      name: matrix_1h_check_box
+      properties: {checked: true, text: Matrix 1h}
+      type: CheckBox
+    - layout_properties: {grid_position: 'BUPSKQ,HLSVHY'}
+      name: matrix_4h_check_box
+      properties: {checked: true, text: Matrix 4h}
       type: CheckBox
     - layout_properties: {grid_position: 'YZCERV,CDISIY'}
       name: label_13
@@ -127,29 +95,9 @@ components:
       properties: {align: full, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: large, spacing_below: small, text: Update Graphs, tooltip: '', underline: false, visible: true}
       type: Button
     - event_bindings: {click: autoload_button_click}
-      layout_properties: {grid_position: 'NTKUGG,CMVORC'}
+      layout_properties: {full_width_row: false, grid_position: 'NTKUGG,CMVORC'}
       name: autoload_button
-      properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Autoload Laevitas, tooltip: '', underline: false, visible: true}
-      type: Button
-    - event_bindings: {click: test_button_click}
-      layout_properties: {grid_position: 'DBDUFO,VLMXAF'}
-      name: test_button
-      properties: {align: center, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Test, tooltip: '', underline: false, visible: true}
-      type: Button
-    - event_bindings: {click: backtest_button_click}
-      layout_properties: {grid_position: 'FMFSST,WBDUOH'}
-      name: backtest_button
-      properties: {align: full, role: primary-color, text: Perform Backtest}
-      type: Button
-    - event_bindings: {click: check_trade_button_click}
-      layout_properties: {grid_position: 'YXAPGA,AUIUHX'}
-      name: check_trade_button
-      properties: {align: full, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: secondary-color, spacing_above: small, spacing_below: small, text: Short Trade, tooltip: '', underline: false, visible: true}
-      type: Button
-    - event_bindings: {click: long_trade_button_click}
-      layout_properties: {grid_position: 'YXAPGA,AEQMOO'}
-      name: long_trade_button
-      properties: {align: full, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: raised, spacing_above: small, spacing_below: small, text: Long Trade, tooltip: '', underline: false, visible: true}
+      properties: {align: full, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: raised, spacing_above: small, spacing_below: small, text: Create Returns File, tooltip: '', underline: false, visible: true}
       type: Button
     layout_properties: {full_width_row: true, grid_position: 'ADVYGS,IAAZBL'}
     name: card_4
