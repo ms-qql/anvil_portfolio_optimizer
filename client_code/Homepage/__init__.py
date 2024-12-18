@@ -27,8 +27,9 @@ class Homepage(HomepageTemplate):
     self.asset_drop_down.items = asset_list      
     #anvil.server.call('create_tables') # Only needed, if there are new tables   
     self.image_pie_chart.source = anvil.server.call('plot_weights')    
-    self.image_frontier.source = anvil.server.call('plot_frontier')        
-    self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets')   
+    #self.image_frontier.source = anvil.server.call('plot_frontier')        
+    #self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets')  
+    self.image_report.source = anvil.server.call('plot_report')       
 
 
   # -------------- Own support functions ----------------------------------  
