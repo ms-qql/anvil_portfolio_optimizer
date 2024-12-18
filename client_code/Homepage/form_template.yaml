@@ -41,6 +41,22 @@ components:
       name: start_year_drop_down
       properties: {include_placeholder: true, placeholder: '2021'}
       type: DropDown
+    - layout_properties: {grid_position: 'LYPIPK,SPFNCV'}
+      name: label_5
+      properties: {text: End date (day/month/year)}
+      type: Label
+    - layout_properties: {grid_position: 'LYPIPK,FILCFM'}
+      name: end_day_drop_down
+      properties: {include_placeholder: true, placeholder: '1'}
+      type: DropDown
+    - layout_properties: {grid_position: 'LYPIPK,PHAYXW'}
+      name: end_month_drop_down
+      properties: {include_placeholder: true, placeholder: '1'}
+      type: DropDown
+    - layout_properties: {grid_position: 'LYPIPK,LYYFPU'}
+      name: end_year_drop_down
+      properties: {include_placeholder: true, placeholder: '2024'}
+      type: DropDown
     - layout_properties: {grid_position: 'DMFSXT,EUXCEZ'}
       name: label_4
       properties: {bold: true, text: Graphs}
