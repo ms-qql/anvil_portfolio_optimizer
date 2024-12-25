@@ -122,6 +122,9 @@ class Homepage(HomepageTemplate):
       self.image_frontier.source = anvil.server.call('plot_frontier', start_date_selected)        
       self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets', start_date_selected, end_date_selected, bier_selected, deribit_selected, matrix_1h_selected, matrix_4h_selected, er_selected, gg_selected)  
 
+    fig_json = anvil.server.call('plot_ind_return_chart')
+    self.ind_returns_plot.figure = json.loads(fig_json) 
+
 
   def autoload_button_click(self, **event_args):
     """This method is called when the button is clicked"""
