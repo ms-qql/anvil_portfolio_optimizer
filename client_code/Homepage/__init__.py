@@ -13,8 +13,8 @@ import json
 # Drop-down lists based on datatable entries
 day_list = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31']
 month_list = ['1','2','3','4','5','6','7','8','9','10','11','12'] 
-year_list_start = ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024']
-year_list_end = ['2022','2023','2024']
+year_list_start = ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025']
+year_list_end = ['2020','2021','2022','2023','2024']
 asset_list = ['BTC','ETH']
 # user_list = [(user['user']) for user in app_tables.user_invests.search()]
 
@@ -60,8 +60,8 @@ class Homepage(HomepageTemplate):
   
   def get_start_date(self):
     # Initial values for drop-down menu
-    year_selected = '2021' 
-    month_selected = '9' 
+    year_selected = '2019' 
+    month_selected = '1' 
     day_selected = '1'     
     # Update values in case new field in drop-down is selected
     if self.start_day_drop_down.selected_value:
@@ -74,7 +74,7 @@ class Homepage(HomepageTemplate):
   
   def get_end_date(self):
     # Initial values for drop-down menu
-    year_selected = '2024' 
+    year_selected = '2025' 
     month_selected = '1' 
     day_selected = '1'     
     # Update values in case new field in drop-down is selected
@@ -125,7 +125,14 @@ class Homepage(HomepageTemplate):
 
   def autoload_button_click(self, **event_args):
     """This method is called when the button is clicked"""
-    anvil.server.call('create_all_strategy_returns')       
+    bier_selected = self.bier_check_box.checked
+    deribit_selected = self.deribit_check_box.checked  
+    matrix_1h_selected = self.matrix_1h_check_box.checked
+    matrix_4h_selected = self.matrix_4h_check_box.checked    
+    er_selected = self.er_check_box.checked  
+    gg_selected = self.golden_gate_check_box.checked   
+    
+    anvil.server.call('create_all_strategy_returns', er_selected, matrix_1h_selected, matrix_4h_selected, deribit_selected, bier_selected)       
 
 
 
