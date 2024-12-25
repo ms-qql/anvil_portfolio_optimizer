@@ -1,14 +1,14 @@
 components:
 - components:
   - components:
-    - layout_properties: {grid_position: 'GVUBOV,XRBACO'}
-      name: image_report
-      properties: {display_mode: shrink_to_fit, height: 2554.9998779296875}
-      type: Image
     - layout_properties: {full_width_row: true, grid_position: 'LRJYQP,XKNWON'}
       name: ind_returns_plot
       properties: {}
       type: Plot
+    - layout_properties: {grid_position: 'TVNAWQ,POZYLT'}
+      name: image_report
+      properties: {display_mode: shrink_to_fit, height: 2554.9998779296875}
+      type: Image
     - layout_properties: {full_width_row: false, grid_position: 'ARPXAE,RTWFDY'}
       name: image_frontier
       properties: {display_mode: fill_width, height: 685.6666259765625}
