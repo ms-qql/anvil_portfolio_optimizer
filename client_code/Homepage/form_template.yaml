@@ -97,13 +97,13 @@ components:
       name: golden_gate_check_box
       properties: {text: Golden Gate}
       type: CheckBox
+    - layout_properties: {grid_position: 'BUPSKQ,YXBDHJ'}
+      name: matrix_check_box
+      properties: {checked: true, text: Matrix}
+      type: CheckBox
     - layout_properties: {grid_position: 'BUPSKQ,RGRARD'}
       name: imatrix_check_box
       properties: {checked: false, text: iMatrix}
-      type: CheckBox
-    - layout_properties: {grid_position: 'BUPSKQ,HLSVHY'}
-      name: matrix_check_box
-      properties: {checked: false, text: Matrix}
       type: CheckBox
     - layout_properties: {grid_position: 'YZCERV,CDISIY'}
       name: label_13
