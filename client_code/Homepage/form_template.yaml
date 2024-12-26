@@ -99,7 +99,7 @@ components:
       type: CheckBox
     - layout_properties: {grid_position: 'BUPSKQ,RGRARD'}
       name: matrix_1h_check_box
-      properties: {checked: false, text: Matrix 1h}
+      properties: {checked: false, text: Matrix6}
       type: CheckBox
     - layout_properties: {grid_position: 'BUPSKQ,HLSVHY'}
       name: matrix_4h_check_box
