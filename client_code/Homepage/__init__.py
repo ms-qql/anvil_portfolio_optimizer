@@ -109,24 +109,24 @@ class Homepage(HomepageTemplate):
 
     bier_selected = self.bier_check_box.checked
     deribit_selected = self.deribit_check_box.checked  
-    matrix_1h_selected = self.matrix_1h_check_box.checked
-    matrix_4h_selected = self.matrix_4h_check_box.checked    
+    imatrix_selected = self.imatrix_check_box.checked
+    matrix_selected = self.matrix_check_box.checked    
     er_selected = self.er_check_box.checked  
     gg_selected = self.golden_gate_check_box.checked      
 
     if show_report:
       self.image_report.visible = True     
-      self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, matrix_1h_selected, matrix_4h_selected, er_selected, gg_selected) 
+      self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected) 
     
     if show_frontier:
       self.image_frontier.visible = True
       self.image_frontier_assets.visible = True         
       self.image_frontier.source = anvil.server.call('plot_frontier', start_date_selected)        
-      self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets', start_date_selected, end_date_selected, bier_selected, deribit_selected, matrix_1h_selected, matrix_4h_selected, er_selected, gg_selected)  
+      self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected)  
     
     if show_ind_returns:
       self.ind_returns_plot.visible = True
-      fig_json = anvil.server.call('plot_ind_return_chart', start_date_selected, end_date_selected, bier_selected, deribit_selected, matrix_1h_selected, matrix_4h_selected, er_selected, gg_selected)
+      fig_json = anvil.server.call('plot_ind_return_chart', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected)
       self.ind_returns_plot.figure = json.loads(fig_json) 
 
 
@@ -134,12 +134,12 @@ class Homepage(HomepageTemplate):
     """This method is called when the button is clicked"""
     bier_selected = self.bier_check_box.checked
     deribit_selected = self.deribit_check_box.checked  
-    matrix_1h_selected = self.matrix_1h_check_box.checked
-    matrix_4h_selected = self.matrix_4h_check_box.checked    
+    imatrix_selected = self.imatrix_check_box.checked
+    matrix_selected = self.matrix_check_box.checked    
     er_selected = self.er_check_box.checked  
     gg_selected = self.golden_gate_check_box.checked   
     
-    anvil.server.call('create_all_strategy_returns', er_selected, matrix_1h_selected, matrix_4h_selected, deribit_selected, bier_selected)       
+    anvil.server.call('create_all_strategy_returns', er_selected, imatrix_selected, matrix_selected, deribit_selected, bier_selected)       
 
 
 
