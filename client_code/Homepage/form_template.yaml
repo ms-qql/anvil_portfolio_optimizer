@@ -113,6 +113,18 @@ components:
       name: asset_drop_down
       properties: {include_placeholder: true, placeholder: BTC}
       type: DropDown
+    - layout_properties: {grid_position: 'QHTLTL,THNWHR'}
+      name: label_6
+      properties: {bold: true, text: Options}
+      type: Label
+    - layout_properties: {grid_position: 'TLFJIB,FRIMAY'}
+      name: bier_long_check_box
+      properties: {text: Long BIER only}
+      type: CheckBox
+    - layout_properties: {grid_position: 'TLFJIB,NMTLHS'}
+      name: bier_range_check_box
+      properties: {text: Range BIER only}
+      type: CheckBox
     - event_bindings: {click: update_graphs_button_click}
       layout_properties: {full_width_row: false, grid_position: 'AXALFZ,JCIMPH'}
       name: update_graphs_button
