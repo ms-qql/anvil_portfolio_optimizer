@@ -65,7 +65,7 @@ class Homepage(HomepageTemplate):
   
   def get_start_date(self):
     # Initial values for drop-down menu
-    year_selected = '2019' 
+    year_selected = '2015' 
     month_selected = '1' 
     day_selected = '1'     
     # Update values in case new field in drop-down is selected
@@ -101,7 +101,7 @@ class Homepage(HomepageTemplate):
 
   def get_bier_option(self):
     # Initial values for drop-down menu
-    option_selected = 'all'   
+    option_selected = 'long_trend'   
     # Update values in case new field in drop-down is selected
     if self.bier_option_drop_down.selected_value:
       option_selected = self.bier_option_drop_down.selected_value
@@ -109,7 +109,7 @@ class Homepage(HomepageTemplate):
 
   def get_er_option(self):
     # Initial values for drop-down menu
-    option_selected = 'all'   
+    option_selected = 'trend_only'   
     # Update values in case new field in drop-down is selected
     if self.er_option_drop_down.selected_value:
       option_selected = self.er_option_drop_down.selected_value
@@ -135,19 +135,17 @@ class Homepage(HomepageTemplate):
     gg_selected = self.golden_gate_check_box.checked      
 
     bier_option_selected = self.get_bier_option()      
-    er_option_selected = self.get_er_option()       
-    bier_long_selected = self.bier_long_check_box.checked        
-    bier_range_selected = self.bier_range_check_box.checked          
+    er_option_selected = self.get_er_option()            
 
     if show_report:
       self.image_report.visible = True     
-      self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, bier_long_selected, bier_range_selected) 
+      self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, bier_option_selected, er_option_selected) 
     
     if show_frontier:
       self.image_frontier.visible = True
       self.image_frontier_assets.visible = True         
       self.image_frontier.source = anvil.server.call('plot_frontier', start_date_selected)        
-      self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, bier_long_selected, bier_range_selected)  
+      self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, bier_option_selected, er_option_selected)  
     
     if show_ind_returns:
       self.ind_returns_plot.visible = True
