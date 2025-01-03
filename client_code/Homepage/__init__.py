@@ -17,7 +17,7 @@ year_list_start = ['2015','2016','2017','2018','2019','2020','2021','2022','2023
 year_list_end = ['2020','2021','2022','2023','2024']
 asset_list = ['BTC','ETH']
 bier_option_list = ['standard', 'long_only','long_trend', 'short_only', 'short_trend', 'trend_only','range_only']
-er_option_list = ['standard', 'trend_only']
+er_option_list = ['standard', 'trend_only', 'range_only']
 # user_list = [(user['user']) for user in app_tables.user_invests.search()]
 
 class Homepage(HomepageTemplate):
