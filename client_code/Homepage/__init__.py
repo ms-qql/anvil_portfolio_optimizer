@@ -16,7 +16,7 @@ month_list = ['1','2','3','4','5','6','7','8','9','10','11','12']
 year_list_start = ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025']
 year_list_end = ['2020','2021','2022','2023','2024']
 asset_list = ['BTC','ETH']
-bier_option_list = ['standard', 'long_only','long_trend'] #'short_only', 'trend_only','long_trend','short_trend']
+bier_option_list = ['standard', 'long_only','long_trend', 'short_only', 'short_trend', 'trend_only','range_only']
 er_option_list = ['standard', 'trend_only']
 # user_list = [(user['user']) for user in app_tables.user_invests.search()]
 
