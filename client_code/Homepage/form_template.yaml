@@ -87,7 +87,7 @@ components:
       type: CheckBox
     - layout_properties: {grid_position: 'QATMFI,COYTCC'}
       name: bier_option_drop_down
-      properties: {include_placeholder: true, placeholder: long_trend}
+      properties: {include_placeholder: true, placeholder: trend_only}
       type: DropDown
     - layout_properties: {grid_position: 'WKBQGY,TCICEC'}
       name: er_check_box

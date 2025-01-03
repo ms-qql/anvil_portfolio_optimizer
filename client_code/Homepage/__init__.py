@@ -101,7 +101,7 @@ class Homepage(HomepageTemplate):
 
   def get_bier_option(self):
     # Initial values for drop-down menu
-    option_selected = 'long_trend'   
+    option_selected = 'trend_only'   
     # Update values in case new field in drop-down is selected
     if self.bier_option_drop_down.selected_value:
       option_selected = self.bier_option_drop_down.selected_value
