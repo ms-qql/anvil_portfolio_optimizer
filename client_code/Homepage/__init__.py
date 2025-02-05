@@ -18,6 +18,7 @@ year_list_end = ['2020','2021','2022','2023','2024']
 asset_list = ['BTC','ETH']
 bier_option_list = ['standard', 'long_only','long_trend', 'short_only', 'short_trend', 'trend_only','range_only']
 er_option_list = ['standard', 'trend_only', 'range_only']
+s_trend_option_list = ['standard', 'trend_only', 'range_only']
 # user_list = [(user['user']) for user in app_tables.user_invests.search()]
 
 class Homepage(HomepageTemplate):
@@ -34,7 +35,8 @@ class Homepage(HomepageTemplate):
     
     self.asset_drop_down.items = asset_list 
     self.bier_option_drop_down.items = bier_option_list     
-    self.er_option_drop_down.items = er_option_list       
+    self.er_option_drop_down.items = er_option_list
+    self.s_trend_option_drop_down.items = s_trend_option_list          
 
     self.image_report.visible = False
     self.image_frontier.visible = False
@@ -114,7 +116,15 @@ class Homepage(HomepageTemplate):
     if self.er_option_drop_down.selected_value:
       option_selected = self.er_option_drop_down.selected_value
     return option_selected.lower() 
-    
+
+  def get_s_trend_option(self):
+    # Initial values for drop-down menu
+    option_selected = 'trend_only'   
+    # Update values in case new field in drop-down is selected
+    if self.s_trend_option_drop_down.selected_value:
+      option_selected = self.s_trend_option_drop_down.selected_value
+    return option_selected.lower() 
+
   # -------------- Own functions ----------------------------------  
    
   def update_graphs_button_click(self, **event_args):
@@ -136,21 +146,22 @@ class Homepage(HomepageTemplate):
     s_trend_selected = self.s_trend_check_box.checked       
 
     bier_option_selected = self.get_bier_option()      
-    er_option_selected = self.get_er_option()            
+    er_option_selected = self.get_er_option()    
+    s_trend_option_selected = self.get_s_trend_option()        
 
     if show_report:
       self.image_report.visible = True     
-      self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, s_trend_selected, bier_option_selected, er_option_selected) 
+      self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, s_trend_selected, bier_option_selected, er_option_selected, s_trend_option_selected) 
     
     if show_frontier:
       self.image_frontier.visible = True
       self.image_frontier_assets.visible = True         
       #self.image_frontier.source = anvil.server.call('plot_frontier', start_date_selected, bier_option_selected, er_option_selected)        
-      self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, s_trend_selected, bier_option_selected, er_option_selected)  
+      self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, s_trend_selected, bier_option_selected, er_option_selected, s_trend_option_selected)  
     
     if show_ind_returns:
       self.ind_returns_plot.visible = True
-      fig_json = anvil.server.call('plot_ind_return_chart', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, s_trend_selected, bier_option_selected, er_option_selected)
+      fig_json = anvil.server.call('plot_ind_return_chart', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, s_trend_selected, bier_option_selected, er_option_selected, s_trend_option_selected)
       self.ind_returns_plot.figure = json.loads(fig_json) 
 
 
