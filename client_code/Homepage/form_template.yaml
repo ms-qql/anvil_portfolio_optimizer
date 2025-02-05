@@ -97,6 +97,14 @@ components:
       name: er_option_drop_down
       properties: {include_placeholder: true, placeholder: trend_only}
       type: DropDown
+    - layout_properties: {grid_position: 'ZTPHET,SNJCAV'}
+      name: s_trend_check_box
+      properties: {text: S Trend}
+      type: CheckBox
+    - layout_properties: {grid_position: 'ZTPHET,FJXGCB'}
+      name: golden_gate_check_box
+      properties: {text: Golden Gate}
+      type: CheckBox
     - layout_properties: {grid_position: 'BUPSKQ,YXBDHJ'}
       name: matrix_check_box
       properties: {checked: false, text: Matrix}
@@ -108,10 +116,6 @@ components:
     - layout_properties: {grid_position: 'WWPUBF,QWVYNW'}
       name: deribit_check_box
       properties: {text: Deribit}
-      type: CheckBox
-    - layout_properties: {grid_position: 'WWPUBF,PQTWOV'}
-      name: golden_gate_check_box
-      properties: {text: Golden Gate}
       type: CheckBox
     - layout_properties: {grid_position: 'YZCERV,CDISIY'}
       name: label_13
