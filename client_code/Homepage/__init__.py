@@ -175,7 +175,7 @@ class Homepage(HomepageTemplate):
     gg_selected = self.golden_gate_check_box.checked   
     s_trend_selected = self.s_trend_check_box.checked   
     
-    anvil.server.call('create_all_strategy_returns', er_selected, imatrix_selected, matrix_selected, deribit_selected, bier_selected, s_trend_selected)       
+    anvil.server.call('create_all_strategy_returns', er_selected, gg_selected, imatrix_selected, matrix_selected, deribit_selected, bier_selected, s_trend_selected)       
 
 
 

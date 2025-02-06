@@ -99,7 +99,7 @@ components:
       type: DropDown
     - layout_properties: {grid_position: 'ZTPHET,SNJCAV'}
       name: s_trend_check_box
-      properties: {text: S Trend}
+      properties: {checked: true, text: S Trend}
       type: CheckBox
     - layout_properties: {grid_position: 'ZTPHET,GARKAO'}
       name: s_trend_option_drop_down
