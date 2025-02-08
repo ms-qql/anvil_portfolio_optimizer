@@ -125,6 +125,21 @@ class Homepage(HomepageTemplate):
       option_selected = self.s_trend_option_drop_down.selected_value
     return option_selected.lower() 
 
+  def get_s_trend_assets(self):
+    asset_list = []
+    # Update list with checked assets
+    if self.s_trend_btc.checked:
+      asset_list.append('BTC')
+    if self.s_trend_eth.checked:
+      asset_list.append('ETH')  
+    if self.s_trend_sol.checked:
+      asset_list.append('SOL')
+    if self.s_trend_bnb.checked:
+      asset_list.append('BNB')
+    if self.s_trend_gold.checked:
+      asset_list.append('GOLD')       
+    return asset_list     
+
   # -------------- Own functions ----------------------------------  
    
   def update_graphs_button_click(self, **event_args):
@@ -174,8 +189,10 @@ class Homepage(HomepageTemplate):
     er_selected = self.er_check_box.checked  
     gg_selected = self.golden_gate_check_box.checked   
     s_trend_selected = self.s_trend_check_box.checked   
+
+    s_trend_assets_selected = self.get_s_trend_assets()
     
-    anvil.server.call('create_all_strategy_returns', er_selected, gg_selected, imatrix_selected, matrix_selected, deribit_selected, bier_selected, s_trend_selected)       
+    anvil.server.call('create_all_strategy_returns', er_selected, gg_selected, imatrix_selected, matrix_selected, deribit_selected, bier_selected, s_trend_selected, s_trend_assets_selected)       
 
 
 

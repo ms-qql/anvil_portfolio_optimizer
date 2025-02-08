@@ -105,6 +105,26 @@ components:
       name: s_trend_option_drop_down
       properties: {include_placeholder: true, placeholder: trend_only}
       type: DropDown
+    - layout_properties: {grid_position: 'MHDSTR,SXTKET'}
+      name: s_trend_btc
+      properties: {text: BTC}
+      type: CheckBox
+    - layout_properties: {grid_position: 'MHDSTR,EEYRME'}
+      name: s_trend_eth
+      properties: {text: ETH}
+      type: CheckBox
+    - layout_properties: {grid_position: 'MHDSTR,HZAXLI'}
+      name: s_trend_sol
+      properties: {text: SOL}
+      type: CheckBox
+    - layout_properties: {grid_position: 'MHDSTR,PRLZNA'}
+      name: s_trend_bnb
+      properties: {text: BNB}
+      type: CheckBox
+    - layout_properties: {grid_position: 'MHDSTR,HCPDUF'}
+      name: s_trend_gold
+      properties: {text: Gold}
+      type: CheckBox
     - layout_properties: {grid_position: 'SBYCHS,KABTJN'}
       name: golden_gate_check_box
       properties: {text: Golden Gate}
