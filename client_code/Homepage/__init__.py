@@ -188,11 +188,13 @@ class Homepage(HomepageTemplate):
     matrix_selected = self.matrix_check_box.checked    
     er_selected = self.er_check_box.checked  
     gg_selected = self.golden_gate_check_box.checked   
-    s_trend_selected = self.s_trend_check_box.checked   
+    s_trend_selected = self.s_trend_check_box.checked
+    f_trend_selected = self.f_trend_check_box.checked
 
     s_trend_assets_selected = self.get_s_trend_assets()
+    f_trend_assets_selected = s_trend_assets_selected
     
-    anvil.server.call('create_all_strategy_returns', er_selected, gg_selected, imatrix_selected, matrix_selected, deribit_selected, bier_selected, s_trend_selected, s_trend_assets_selected)       
+    anvil.server.call('create_all_strategy_returns', er_selected, gg_selected, imatrix_selected, matrix_selected, deribit_selected, bier_selected, s_trend_selected, s_trend_assets_selected, f_trend_selected, f_trend_assets_selected)       
 
 
 
