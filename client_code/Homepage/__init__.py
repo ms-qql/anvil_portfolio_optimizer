@@ -67,7 +67,7 @@ class Homepage(HomepageTemplate):
   
   def get_start_date(self):
     # Initial values for drop-down menu
-    year_selected = '2015' 
+    year_selected = '2019' 
     month_selected = '1' 
     day_selected = '1'     
     # Update values in case new field in drop-down is selected
@@ -119,7 +119,7 @@ class Homepage(HomepageTemplate):
 
   def get_s_trend_option(self):
     # Initial values for drop-down menu
-    option_selected = 'trend_only'   
+    option_selected = 'standard'   
     # Update values in case new field in drop-down is selected
     if self.s_trend_option_drop_down.selected_value:
       option_selected = self.s_trend_option_drop_down.selected_value
