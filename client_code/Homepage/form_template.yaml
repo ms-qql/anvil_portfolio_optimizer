@@ -89,6 +89,26 @@ components:
       name: bier_option_drop_down
       properties: {include_placeholder: true, placeholder: trend_only}
       type: DropDown
+    - layout_properties: {grid_position: 'VAFNZO,CCPOUU'}
+      name: bier_alt_check_box
+      properties: {text: Alt-BIER (risk only)}
+      type: CheckBox
+    - layout_properties: {grid_position: 'JSTPWR,IQDUKC'}
+      name: bier_alt_btc
+      properties: {text: BTC}
+      type: CheckBox
+    - layout_properties: {grid_position: 'JSTPWR,TZIZSR'}
+      name: bier_alt_eth
+      properties: {text: ETH}
+      type: CheckBox
+    - layout_properties: {grid_position: 'JSTPWR,FYCJOC'}
+      name: bier_alt_sol
+      properties: {text: SOL}
+      type: CheckBox
+    - layout_properties: {grid_position: 'JSTPWR,FKKJRQ'}
+      name: bier_alt_bnb
+      properties: {text: BNB}
+      type: CheckBox
     - layout_properties: {grid_position: 'WKBQGY,TCICEC'}
       name: er_check_box
       properties: {checked: true, text: Easy Rider}
@@ -102,27 +122,27 @@ components:
       properties: {checked: true, text: F_Trend (4h)}
       type: CheckBox
     - layout_properties: {grid_position: 'ZTPHET,GARKAO'}
-      name: s_trend_option_drop_down
+      name: f_trend_option_drop_down
       properties: {include_placeholder: true, placeholder: standard}
       type: DropDown
     - layout_properties: {grid_position: 'MHDSTR,SXTKET'}
-      name: s_trend_btc
+      name: f_trend_btc
       properties: {text: BTC}
       type: CheckBox
     - layout_properties: {grid_position: 'MHDSTR,EEYRME'}
-      name: s_trend_eth
+      name: f_trend_eth
       properties: {checked: true, text: ETH}
       type: CheckBox
     - layout_properties: {grid_position: 'MHDSTR,HZAXLI'}
-      name: s_trend_sol
+      name: f_trend_sol
       properties: {checked: true, text: SOL}
       type: CheckBox
     - layout_properties: {grid_position: 'MHDSTR,PRLZNA'}
-      name: s_trend_bnb
+      name: f_trend_bnb
       properties: {checked: true, text: BNB}
       type: CheckBox
     - layout_properties: {grid_position: 'MHDSTR,HCPDUF'}
-      name: s_trend_gold
+      name: f_trend_gold
       properties: {text: Gold}
       type: CheckBox
     - layout_properties: {grid_position: 'SOPZSZ,UVQKPF'}

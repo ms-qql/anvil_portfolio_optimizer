@@ -18,7 +18,7 @@ year_list_end = ['2020','2021','2022','2023','2024']
 asset_list = ['BTC','ETH']
 bier_option_list = ['standard', 'long_only','long_trend', 'short_only', 'short_trend', 'trend_only','range_only']
 er_option_list = ['standard', 'trend_only', 'range_only']
-s_trend_option_list = ['standard', 'trend_only', 'range_only']
+f_trend_option_list = ['standard', 'trend_only', 'range_only']
 # user_list = [(user['user']) for user in app_tables.user_invests.search()]
 
 class Homepage(HomepageTemplate):
@@ -36,7 +36,7 @@ class Homepage(HomepageTemplate):
     self.asset_drop_down.items = asset_list 
     self.bier_option_drop_down.items = bier_option_list     
     self.er_option_drop_down.items = er_option_list
-    self.s_trend_option_drop_down.items = s_trend_option_list          
+    self.f_trend_option_drop_down.items = f_trend_option_list          
 
     self.image_report.visible = False
     self.image_frontier.visible = False
@@ -117,26 +117,39 @@ class Homepage(HomepageTemplate):
       option_selected = self.er_option_drop_down.selected_value
     return option_selected.lower() 
 
-  def get_s_trend_option(self):
+  def get_f_trend_option(self):
     # Initial values for drop-down menu
     option_selected = 'standard'   
     # Update values in case new field in drop-down is selected
-    if self.s_trend_option_drop_down.selected_value:
-      option_selected = self.s_trend_option_drop_down.selected_value
+    if self.f_trend_option_drop_down.selected_value:
+      option_selected = self.f_trend_option_drop_down.selected_value
     return option_selected.lower() 
 
-  def get_s_trend_assets(self):
+  def get_bier_alt_assets(self):
     asset_list = []
     # Update list with checked assets
-    if self.s_trend_btc.checked:
+    if self.bier_alt_btc.checked:
       asset_list.append('BTC')
-    if self.s_trend_eth.checked:
+    if self.bier_alt_eth.checked:
       asset_list.append('ETH')  
-    if self.s_trend_sol.checked:
+    if self.bier_alt_sol.checked:
       asset_list.append('SOL')
-    if self.s_trend_bnb.checked:
+    if self.bier_alt_bnb.checked:
+      asset_list.append('BNB')    
+    return asset_list 
+  
+  def get_f_trend_assets(self):
+    asset_list = []
+    # Update list with checked assets
+    if self.f_trend_btc.checked:
+      asset_list.append('BTC')
+    if self.f_trend_eth.checked:
+      asset_list.append('ETH')  
+    if self.f_trend_sol.checked:
+      asset_list.append('SOL')
+    if self.f_trend_bnb.checked:
       asset_list.append('BNB')
-    if self.s_trend_gold.checked:
+    if self.f_trend_gold.checked:
       asset_list.append('GOLD')       
     return asset_list     
 
@@ -153,34 +166,35 @@ class Homepage(HomepageTemplate):
     show_ind_returns = self.show_ind_returns_check_box.checked
 
     bier_selected = self.bier_check_box.checked
+    bier_alt_selected = self.bier_alt_check_box.checked
     deribit_selected = self.deribit_check_box.checked  
     imatrix_selected = self.imatrix_check_box.checked
     matrix_selected = self.matrix_check_box.checked    
     er_selected = self.er_check_box.checked  
     gg_selected = self.golden_gate_check_box.checked   
-    s_trend_selected = self.s_trend_check_box.checked    
+    #s_trend_selected = self.s_trend_check_box.checked    
     f_trend_selected = self.f_trend_check_box.checked    
 
     bier_option_selected = self.get_bier_option()      
     er_option_selected = self.get_er_option()    
-    s_trend_option_selected = self.get_s_trend_option()      
-    f_trend_option_selected = s_trend_option_selected    
+    s_trend_option_selected = 'standard'    
+    f_trend_option_selected = self.get_f_trend_option()  
 
     if show_report:
       self.image_report.visible = True     
-      self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, s_trend_selected, f_trend_selected,
+      self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected,
                                                    bier_option_selected, er_option_selected, s_trend_option_selected, f_trend_option_selected) 
     
     if show_frontier:
       self.image_frontier.visible = True
       self.image_frontier_assets.visible = True         
       #self.image_frontier.source = anvil.server.call('plot_frontier', start_date_selected, bier_option_selected, er_option_selected)        
-      self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, s_trend_selected, f_trend_selected,
+      self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected,
                                                             bier_option_selected, er_option_selected, s_trend_option_selected, f_trend_option_selected)  
     
     if show_ind_returns:
       self.ind_returns_plot.visible = True
-      fig_json = anvil.server.call('plot_ind_return_chart', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, s_trend_selected, f_trend_selected, 
+      fig_json = anvil.server.call('plot_ind_return_chart', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected, 
                                    bier_option_selected, er_option_selected, s_trend_option_selected, f_trend_option_selected)
       self.ind_returns_plot.figure = json.loads(fig_json) 
 
@@ -193,13 +207,13 @@ class Homepage(HomepageTemplate):
     matrix_selected = self.matrix_check_box.checked    
     er_selected = self.er_check_box.checked  
     gg_selected = self.golden_gate_check_box.checked   
-    s_trend_selected = self.s_trend_check_box.checked
+    bier_alt_selected = self.bier_alt_check_box.checked
     f_trend_selected = self.f_trend_check_box.checked
 
-    s_trend_assets_selected = self.get_s_trend_assets()
-    f_trend_assets_selected = s_trend_assets_selected
+    bier_alt_assets_selected = self.get_bier_alt_assets()
+    f_trend_assets_selected = self.get_f_trend_assets()
     
-    anvil.server.call('create_all_strategy_returns', er_selected, gg_selected, imatrix_selected, matrix_selected, deribit_selected, bier_selected, s_trend_selected, s_trend_assets_selected, f_trend_selected, f_trend_assets_selected)       
+    anvil.server.call('create_all_strategy_returns', er_selected, gg_selected, imatrix_selected, matrix_selected, deribit_selected, bier_selected, bier_alt_selected, bier_alt_assets_selected, f_trend_selected, f_trend_assets_selected)       
 
 
 
