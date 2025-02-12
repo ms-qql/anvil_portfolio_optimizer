@@ -177,25 +177,25 @@ class Homepage(HomepageTemplate):
 
     bier_option_selected = self.get_bier_option()      
     er_option_selected = self.get_er_option()    
-    s_trend_option_selected = 'standard'    
+    bier_alt_option_selected = 'standard'    
     f_trend_option_selected = self.get_f_trend_option()  
 
     if show_report:
       self.image_report.visible = True     
       self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected,
-                                                   bier_option_selected, er_option_selected, s_trend_option_selected, f_trend_option_selected) 
+                                                   bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected) 
     
     if show_frontier:
       self.image_frontier.visible = True
       self.image_frontier_assets.visible = True         
       #self.image_frontier.source = anvil.server.call('plot_frontier', start_date_selected, bier_option_selected, er_option_selected)        
       self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected,
-                                                            bier_option_selected, er_option_selected, s_trend_option_selected, f_trend_option_selected)  
+                                                            bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected)  
     
     if show_ind_returns:
       self.ind_returns_plot.visible = True
       fig_json = anvil.server.call('plot_ind_return_chart', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected, 
-                                   bier_option_selected, er_option_selected, s_trend_option_selected, f_trend_option_selected)
+                                   bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected)
       self.ind_returns_plot.figure = json.loads(fig_json) 
 
 
