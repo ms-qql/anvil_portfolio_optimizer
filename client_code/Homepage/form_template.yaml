@@ -91,7 +91,7 @@ components:
       type: DropDown
     - layout_properties: {grid_position: 'VAFNZO,CCPOUU'}
       name: bier_alt_check_box
-      properties: {checked: true, text: Alt-BIER (risk only)}
+      properties: {checked: false, text: Alt-BIER (risk only)}
       type: CheckBox
     - layout_properties: {grid_position: 'JSTPWR,IQDUKC'}
       name: bier_alt_btc
@@ -119,7 +119,7 @@ components:
       type: DropDown
     - layout_properties: {grid_position: 'ZTPHET,VIGYLV'}
       name: f_trend_check_box
-      properties: {checked: false, text: F_Trend (4h)}
+      properties: {checked: true, text: F_Trend (4h)}
       type: CheckBox
     - layout_properties: {grid_position: 'ZTPHET,GARKAO'}
       name: f_trend_option_drop_down
@@ -145,6 +145,10 @@ components:
       name: f_trend_gold
       properties: {text: Gold}
       type: CheckBox
+    - layout_properties: {grid_position: 'KGPHGK,DDHWYJ'}
+      name: calendar_check_box
+      properties: {checked: true, text: Calendar}
+      type: CheckBox
     - layout_properties: {grid_position: 'SOPZSZ,UVQKPF'}
       name: s_trend_check_box
       properties: {checked: false, text: S Trend (8h)}
@@ -152,10 +156,6 @@ components:
     - layout_properties: {grid_position: 'SBYCHS,KABTJN'}
       name: golden_gate_check_box
       properties: {text: Golden Gate}
-      type: CheckBox
-    - layout_properties: {grid_position: 'BUPSKQ,YXBDHJ'}
-      name: matrix_check_box
-      properties: {checked: false, text: Matrix}
       type: CheckBox
     - layout_properties: {grid_position: 'BUPSKQ,RGRARD'}
       name: imatrix_check_box

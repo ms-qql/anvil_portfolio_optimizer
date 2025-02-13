@@ -169,7 +169,7 @@ class Homepage(HomepageTemplate):
     bier_alt_selected = self.bier_alt_check_box.checked
     deribit_selected = self.deribit_check_box.checked  
     imatrix_selected = self.imatrix_check_box.checked
-    matrix_selected = self.matrix_check_box.checked    
+    calendar_selected = self.calendar_check_box.checked       
     er_selected = self.er_check_box.checked  
     gg_selected = self.golden_gate_check_box.checked   
     #s_trend_selected = self.s_trend_check_box.checked    
@@ -182,19 +182,19 @@ class Homepage(HomepageTemplate):
 
     if show_report:
       self.image_report.visible = True     
-      self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected,
+      self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, calendar_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected,
                                                    bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected) 
     
     if show_frontier:
       self.image_frontier.visible = True
       self.image_frontier_assets.visible = True         
       #self.image_frontier.source = anvil.server.call('plot_frontier', start_date_selected, bier_option_selected, er_option_selected)        
-      self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected,
+      self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, calendar_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected,
                                                             bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected)  
     
     if show_ind_returns:
       self.ind_returns_plot.visible = True
-      fig_json = anvil.server.call('plot_ind_return_chart', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, matrix_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected, 
+      fig_json = anvil.server.call('plot_ind_return_chart', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, calendar_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected, 
                                    bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected)
       self.ind_returns_plot.figure = json.loads(fig_json) 
 
@@ -204,7 +204,7 @@ class Homepage(HomepageTemplate):
     bier_selected = self.bier_check_box.checked
     deribit_selected = self.deribit_check_box.checked  
     imatrix_selected = self.imatrix_check_box.checked
-    matrix_selected = self.matrix_check_box.checked    
+    calendar_selected = self.calendar_check_box.checked    
     er_selected = self.er_check_box.checked  
     gg_selected = self.golden_gate_check_box.checked   
     bier_alt_selected = self.bier_alt_check_box.checked
@@ -213,7 +213,7 @@ class Homepage(HomepageTemplate):
     bier_alt_assets_selected = self.get_bier_alt_assets()
     f_trend_assets_selected = self.get_f_trend_assets()
     
-    anvil.server.call('create_all_strategy_returns', er_selected, gg_selected, imatrix_selected, matrix_selected, deribit_selected, bier_selected, bier_alt_selected, bier_alt_assets_selected, f_trend_selected, f_trend_assets_selected)       
+    anvil.server.call('create_all_strategy_returns', er_selected, gg_selected, imatrix_selected, calendar_selected, deribit_selected, bier_selected, bier_alt_selected, bier_alt_assets_selected, f_trend_selected, f_trend_assets_selected)       
 
 
 
