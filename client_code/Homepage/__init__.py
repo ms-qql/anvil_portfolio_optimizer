@@ -157,7 +157,19 @@ class Homepage(HomepageTemplate):
     if self.f_trend_gold.checked:
       asset_list.append('GOLD')       
     return asset_list     
-
+  
+  def read_leverage(self, bier_lev, bier_alt_lev, er_lev, gg_lev, f_trend_lev, calendar_lev, imatrix_lev):
+    lev_dict = {
+        'bier_lev': float(bier_lev),
+        'bier_alt_lev': float(bier_alt_lev),
+        'er_lev': float(er_lev),
+        'gg_lev': float(gg_lev),
+        'f_trend_lev': float(f_trend_lev),
+        'calendar_lev': float(calendar_lev),
+        'imatrix_lev': float(imatrix_lev)
+    }
+    return lev_dict
+  
   # -------------- Own functions ----------------------------------  
    
   def update_graphs_button_click(self, **event_args):
@@ -185,6 +197,10 @@ class Homepage(HomepageTemplate):
     bier_alt_option_selected = 'standard'    
     f_trend_option_selected = self.get_f_trend_option()  
 
+    # Read the indivudual strategy leverage values and store in a dict
+    strategy_lev = self.read_leverage(self.bier_lev.text, self.bier_alt_lev.text, self.er_lev.text, self.gg_lev.text, self.f_trend_lev.text, self.calendar_lev.text, self.imatrix_lev.text)
+    print(strategy_lev)
+    
     if show_report:
       self.image_report.visible = True     
       self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, calendar_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected,
@@ -200,7 +216,7 @@ class Homepage(HomepageTemplate):
     if show_ind_returns:
       self.ind_returns_plot.visible = True
       fig_json = anvil.server.call('plot_ind_return_chart', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, calendar_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected, 
-                                   bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected)
+                                   bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected, strategy_lev)
       self.ind_returns_plot.figure = json.loads(fig_json) 
 
 
