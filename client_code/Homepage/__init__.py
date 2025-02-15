@@ -43,6 +43,11 @@ class Homepage(HomepageTemplate):
     self.image_frontier_assets.visible = False   
     self.ind_returns_plot.visible = False    
 
+    self.bier_alt_btc.visible = False       
+    self.bier_alt_eth.visible = False         
+    self.bier_alt_sol.visible = False       
+    self.bier_alt_bnb.visible = False         
+
 
     
 
@@ -214,6 +219,39 @@ class Homepage(HomepageTemplate):
     f_trend_assets_selected = self.get_f_trend_assets()
     
     anvil.server.call('create_all_strategy_returns', er_selected, gg_selected, imatrix_selected, calendar_selected, deribit_selected, bier_selected, bier_alt_selected, bier_alt_assets_selected, f_trend_selected, f_trend_assets_selected)       
+
+  
+  def bier_alt_check_box_change(self, **event_args):
+    """This method is called when this checkbox is checked or unchecked"""
+    bier_alt_selected = self.bier_alt_check_box.checked
+    if bier_alt_selected:
+      self.bier_alt_btc.visible = True
+      self.bier_alt_eth.visible = True         
+      self.bier_alt_sol.visible = True       
+      self.bier_alt_bnb.visible = True          
+    else:
+      self.bier_alt_btc.visible = False    
+      self.bier_alt_eth.visible = False         
+      self.bier_alt_sol.visible = False       
+      self.bier_alt_bnb.visible = False         
+
+  def f_trend_check_box_change(self, **event_args):
+    """This method is called when this checkbox is checked or unchecked"""
+    f_trend_selected = self.f_trend_check_box.checked
+    if f_trend_selected:
+      self.f_trend_btc.visible = True
+      self.f_trend_eth.visible = True         
+      self.f_trend_sol.visible = True       
+      self.f_trend_bnb.visible = True          
+      self.f_trend_gold.visible = True        
+    else:
+      self.f_trend_btc.visible = False
+      self.f_trend_eth.visible = False         
+      self.f_trend_sol.visible = False       
+      self.f_trend_bnb.visible = False          
+      self.f_trend_gold.visible = False     
+      
+    
 
 
 

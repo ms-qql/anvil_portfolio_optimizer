@@ -89,10 +89,19 @@ components:
       name: bier_option_drop_down
       properties: {include_placeholder: true, placeholder: trend_only}
       type: DropDown
-    - layout_properties: {grid_position: 'VAFNZO,CCPOUU'}
+    - layout_properties: {grid_position: 'QATMFI,QQSGLC'}
+      name: bier_lev
+      properties: {text: '1.0'}
+      type: TextBox
+    - event_bindings: {change: bier_alt_check_box_change}
+      layout_properties: {grid_position: 'VAFNZO,CCPOUU'}
       name: bier_alt_check_box
       properties: {checked: false, text: Alt-BIER (risk only)}
       type: CheckBox
+    - layout_properties: {grid_position: 'VAFNZO,XRVKAV'}
+      name: bier_alt_lev
+      properties: {text: '1.0'}
+      type: TextBox
     - layout_properties: {grid_position: 'JSTPWR,IQDUKC'}
       name: bier_alt_btc
       properties: {text: BTC}
@@ -117,14 +126,23 @@ components:
       name: er_option_drop_down
       properties: {include_placeholder: true, placeholder: trend_only}
       type: DropDown
-    - layout_properties: {grid_position: 'ZTPHET,VIGYLV'}
+    - layout_properties: {grid_position: 'WKBQGY,PGJBBS'}
+      name: er_lev
+      properties: {text: '1.0'}
+      type: TextBox
+    - event_bindings: {change: f_trend_check_box_change}
+      layout_properties: {grid_position: 'ZTPHET,VIGYLV'}
       name: f_trend_check_box
       properties: {checked: true, text: F_Trend (4h)}
       type: CheckBox
-    - layout_properties: {grid_position: 'ZTPHET,GARKAO'}
+    - layout_properties: {grid_position: 'ZTPHET,GARKAO CRAIDM,SKGLUW'}
       name: f_trend_option_drop_down
       properties: {include_placeholder: true, placeholder: standard}
       type: DropDown
+    - layout_properties: {grid_position: 'ZTPHET,GARKAO CRAIDM,NMIYNG'}
+      name: f_trend_lev
+      properties: {text: '1.0'}
+      type: TextBox
     - layout_properties: {grid_position: 'MHDSTR,SXTKET'}
       name: f_trend_btc
       properties: {text: BTC}
@@ -149,15 +167,27 @@ components:
       name: calendar_check_box
       properties: {checked: true, text: Calendar}
       type: CheckBox
+    - layout_properties: {grid_position: 'KGPHGK,FTIQTK'}
+      name: calendar_lev
+      properties: {text: '1.0'}
+      type: TextBox
     - layout_properties: {grid_position: 'KGPHGK,JOXSPS'}
       name: imatrix_check_box
       properties: {checked: false, text: iMatrix}
       type: CheckBox
+    - layout_properties: {grid_position: 'KGPHGK,QTXXLR'}
+      name: imatrix_lev
+      properties: {text: '1.0'}
+      type: TextBox
     - layout_properties: {grid_position: 'SOPZSZ,QTYBEG'}
       name: golden_gate_check_box
       properties: {text: Golden Gate}
       type: CheckBox
-    - layout_properties: {grid_position: 'SOPZSZ,UVQKPF'}
+    - layout_properties: {grid_position: 'SOPZSZ,BQSDZO'}
+      name: gg_lev
+      properties: {text: '1.0'}
+      type: TextBox
+    - layout_properties: {grid_position: 'WWPUBF,MZOSFA'}
       name: s_trend_check_box
       properties: {checked: false, text: S Trend (8h)}
       type: CheckBox
