@@ -204,14 +204,14 @@ class Homepage(HomepageTemplate):
     if show_report:
       self.image_report.visible = True     
       self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, calendar_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected,
-                                                   bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected) 
+                                                   bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected, strategy_lev) 
     
     if show_frontier:
       self.image_frontier.visible = True
       self.image_frontier_assets.visible = True         
       #self.image_frontier.source = anvil.server.call('plot_frontier', start_date_selected, bier_option_selected, er_option_selected)        
       self.image_frontier_assets.source = anvil.server.call('plot_frontier_assets', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, calendar_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected,
-                                                            bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected)  
+                                                            bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected, strategy_lev)  
     
     if show_ind_returns:
       self.ind_returns_plot.visible = True
