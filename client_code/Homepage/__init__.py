@@ -219,6 +219,21 @@ class Homepage(HomepageTemplate):
                                    bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected, strategy_lev)
       self.ind_returns_plot.figure = json.loads(fig_json) 
 
+  
+  def read_strategies(self):
+    # Read Check Boxes and returns 1 for every checked box, otherwise 0
+    dict_strat = {}
+  
+    dict_strat['bier'] = self.bier_check_box.checked
+    dict_strat['deribit'] = self.deribit_check_box.checked  
+    dict_strat['imatrix'] = self.imatrix_check_box.checked
+    dict_strat['calendar'] = self.calendar_check_box.checked    
+    dict_strat['er'] = self.er_check_box.checked  
+    dict_strat['gg'] = self.golden_gate_check_box.checked   
+    dict_strat['bier_alt'] = self.bier_alt_check_box.checked
+    dict_strat['f_trend'] = self.f_trend_check_box.checked          
+    
+    return dict_strat
 
   def autoload_button_click(self, **event_args):
     """This method is called when the button is clicked"""
@@ -231,10 +246,12 @@ class Homepage(HomepageTemplate):
     bier_alt_selected = self.bier_alt_check_box.checked
     f_trend_selected = self.f_trend_check_box.checked
 
+    strategies_selected = self.read_strategies()
     bier_alt_assets_selected = self.get_bier_alt_assets()
     f_trend_assets_selected = self.get_f_trend_assets()
     
-    anvil.server.call('create_all_strategy_returns', er_selected, gg_selected, imatrix_selected, calendar_selected, deribit_selected, bier_selected, bier_alt_selected, bier_alt_assets_selected, f_trend_selected, f_trend_assets_selected)       
+    anvil.server.call('create_all_strategy_returns', strategies_selected, bier_alt_assets_selected, f_trend_assets_selected)       
+    #anvil.server.call('create_all_strategy_returns', er_selected, gg_selected, imatrix_selected, calendar_selected, deribit_selected, bier_selected, bier_alt_selected, bier_alt_assets_selected, f_trend_selected, f_trend_assets_selected)       
 
   
   def bier_alt_check_box_change(self, **event_args):
