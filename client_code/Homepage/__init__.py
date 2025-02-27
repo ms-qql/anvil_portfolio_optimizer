@@ -157,6 +157,34 @@ class Homepage(HomepageTemplate):
     if self.f_trend_gold.checked:
       asset_list.append('GOLD')       
     return asset_list     
+
+
+  def read_strategies(self):
+    # Read Check Boxes and returns 1 for every checked box, otherwise 0
+    dict_strat = {}
+  
+    dict_strat['bier'] = self.bier_check_box.checked
+    dict_strat['deribit'] = self.deribit_check_box.checked  
+    dict_strat['imatrix'] = self.imatrix_check_box.checked
+    dict_strat['calendar'] = self.calendar_check_box.checked    
+    dict_strat['er'] = self.er_check_box.checked  
+    dict_strat['gg'] = self.golden_gate_check_box.checked   
+    dict_strat['bier_alt'] = self.bier_alt_check_box.checked
+    dict_strat['f_trend'] = self.f_trend_check_box.checked          
+    
+    return dict_strat
+
+
+  def read_options(self):
+    # Read Check Boxes and returns 1 for every checked box, otherwise 0
+    dict_options = {}
+           
+    dict_options['bier_option'] = self.get_bier_option()      
+    dict_options['er_option'] = self.get_er_option() 
+    dict_options['bier_alt_option'] = 'standard'      
+    dict_options['f_trend_option'] = self.get_f_trend_option()       
+
+    return dict_options
   
   def read_leverage(self, bier_lev, bier_alt_lev, er_lev, gg_lev, f_trend_lev, calendar_lev, imatrix_lev):
     lev_dict = {
@@ -182,20 +210,8 @@ class Homepage(HomepageTemplate):
     show_frontier = self.show_frontier_check_box.checked
     show_ind_returns = self.show_ind_returns_check_box.checked
 
-    bier_selected = self.bier_check_box.checked
-    bier_alt_selected = self.bier_alt_check_box.checked
-    deribit_selected = self.deribit_check_box.checked  
-    imatrix_selected = self.imatrix_check_box.checked
-    calendar_selected = self.calendar_check_box.checked       
-    er_selected = self.er_check_box.checked  
-    gg_selected = self.golden_gate_check_box.checked   
-    #s_trend_selected = self.s_trend_check_box.checked    
-    f_trend_selected = self.f_trend_check_box.checked    
-
-    bier_option_selected = self.get_bier_option()      
-    er_option_selected = self.get_er_option()    
-    bier_alt_option_selected = 'standard'    
-    f_trend_option_selected = self.get_f_trend_option()  
+    strategies_selected = self.read_strategies() 
+    options_selected = self.read_options()      
 
     # Read the indivudual strategy leverage values and store in a dict
     strategy_lev = self.read_leverage(self.bier_lev.text, self.bier_alt_lev.text, self.er_lev.text, self.gg_lev.text, self.f_trend_lev.text, self.calendar_lev.text, self.imatrix_lev.text)
@@ -203,8 +219,7 @@ class Homepage(HomepageTemplate):
     
     if show_report:
       self.image_report.visible = True     
-      self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, calendar_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected,
-                                                   bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected, strategy_lev) 
+      self.image_report.source = anvil.server.call('plot_report', start_date_selected, end_date_selected, strategies_selected, options_selected, strategy_lev) 
     
     if show_frontier:
       self.image_frontier.visible = True
@@ -215,37 +230,12 @@ class Homepage(HomepageTemplate):
     
     if show_ind_returns:
       self.ind_returns_plot.visible = True
-      fig_json = anvil.server.call('plot_ind_return_chart', start_date_selected, end_date_selected, bier_selected, deribit_selected, imatrix_selected, calendar_selected, er_selected, gg_selected, bier_alt_selected, f_trend_selected, 
-                                   bier_option_selected, er_option_selected, bier_alt_option_selected, f_trend_option_selected, strategy_lev)
+      fig_json = anvil.server.call('plot_ind_return_chart', start_date_selected, end_date_selected, strategies_selected, options_selected, strategy_lev)
       self.ind_returns_plot.figure = json.loads(fig_json) 
 
-  
-  def read_strategies(self):
-    # Read Check Boxes and returns 1 for every checked box, otherwise 0
-    dict_strat = {}
-  
-    dict_strat['bier'] = self.bier_check_box.checked
-    dict_strat['deribit'] = self.deribit_check_box.checked  
-    dict_strat['imatrix'] = self.imatrix_check_box.checked
-    dict_strat['calendar'] = self.calendar_check_box.checked    
-    dict_strat['er'] = self.er_check_box.checked  
-    dict_strat['gg'] = self.golden_gate_check_box.checked   
-    dict_strat['bier_alt'] = self.bier_alt_check_box.checked
-    dict_strat['f_trend'] = self.f_trend_check_box.checked          
-    
-    return dict_strat
 
   def autoload_button_click(self, **event_args):
     """This method is called when the button is clicked"""
-    bier_selected = self.bier_check_box.checked
-    deribit_selected = self.deribit_check_box.checked  
-    imatrix_selected = self.imatrix_check_box.checked
-    calendar_selected = self.calendar_check_box.checked    
-    er_selected = self.er_check_box.checked  
-    gg_selected = self.golden_gate_check_box.checked   
-    bier_alt_selected = self.bier_alt_check_box.checked
-    f_trend_selected = self.f_trend_check_box.checked
-
     strategies_selected = self.read_strategies()
     bier_alt_assets_selected = self.get_bier_alt_assets()
     f_trend_assets_selected = self.get_f_trend_assets()
