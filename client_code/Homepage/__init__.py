@@ -158,6 +158,18 @@ class Homepage(HomepageTemplate):
       asset_list.append('GOLD')       
     return asset_list     
 
+  def get_price_action_assets(self):
+    asset_list = []
+    # Update list with checked assets
+    if self.pa_btc.checked:
+      asset_list.append('BTC')
+    if self.pa_eth.checked:
+      asset_list.append('ETH')  
+    if self.pa_sol.checked:
+      asset_list.append('SOL')
+    if self.pa_bnb.checked:
+      asset_list.append('BNB')    
+    return asset_list   
 
   def read_strategies(self):
     # Read Check Boxes and returns 1 for every checked box, otherwise 0
@@ -171,6 +183,7 @@ class Homepage(HomepageTemplate):
     dict_strat['gg'] = self.golden_gate_check_box.checked   
     dict_strat['bier_alt'] = self.bier_alt_check_box.checked
     dict_strat['f_trend'] = self.f_trend_check_box.checked          
+    dict_strat['price_action'] = self.pa_check_box.checked   
     
     return dict_strat
 
@@ -186,7 +199,7 @@ class Homepage(HomepageTemplate):
 
     return dict_options
   
-  def read_leverage(self, bier_lev, bier_alt_lev, er_lev, gg_lev, f_trend_lev, calendar_lev, imatrix_lev):
+  def read_leverage(self, bier_lev, bier_alt_lev, er_lev, gg_lev, f_trend_lev, calendar_lev, pa_lev, imatrix_lev):
     lev_dict = {
         'bier_lev': float(bier_lev),
         'bier_alt_lev': float(bier_alt_lev),
@@ -194,6 +207,7 @@ class Homepage(HomepageTemplate):
         'gg_lev': float(gg_lev),
         'f_trend_lev': float(f_trend_lev),
         'calendar_lev': float(calendar_lev),
+        'price_action_lev': float(pa_lev),      
         'imatrix_lev': float(imatrix_lev)
     }
     return lev_dict
@@ -214,7 +228,7 @@ class Homepage(HomepageTemplate):
     options_selected = self.read_options()      
 
     # Read the indivudual strategy leverage values and store in a dict
-    strategy_lev = self.read_leverage(self.bier_lev.text, self.bier_alt_lev.text, self.er_lev.text, self.gg_lev.text, self.f_trend_lev.text, self.calendar_lev.text, self.imatrix_lev.text)
+    strategy_lev = self.read_leverage(self.bier_lev.text, self.bier_alt_lev.text, self.er_lev.text, self.gg_lev.text, self.f_trend_lev.text, self.calendar_lev.text, self.pa_lev.text, self.imatrix_lev.text)
     print(strategy_lev)
     
     if show_report:
@@ -273,7 +287,22 @@ class Homepage(HomepageTemplate):
       self.f_trend_sol.visible = False       
       self.f_trend_bnb.visible = False          
       self.f_trend_gold.visible = False     
-      
+
+  def pa_check_box_change(self, **event_args):
+    """This method is called when this checkbox is checked or unchecked"""
+    price_action_selected = self.pa_check_box.checked
+    if price_action_selected:
+      self.pa_btc.visible = True
+      self.pa_eth.visible = True         
+      self.pa_sol.visible = True       
+      self.pa_bnb.visible = True          
+    else:
+      self.pa_btc.visible = False    
+      self.pa_eth.visible = False         
+      self.pa_sol.visible = False       
+      self.pa_bnb.visible = False  
+
+     
     
 
 
