@@ -184,6 +184,10 @@ components:
       name: pa_check_box
       properties: {text: Price Action}
       type: CheckBox
+    - layout_properties: {grid_position: 'DMXPJP,ZYIAYT'}
+      name: pa_option_drop_down
+      properties: {include_placeholder: true, placeholder: trend_only}
+      type: DropDown
     - layout_properties: {grid_position: 'DMXPJP,YOFYED'}
       name: pa_lev
       properties: {text: '1.0'}

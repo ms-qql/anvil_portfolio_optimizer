@@ -19,6 +19,7 @@ asset_list = ['BTC','ETH']
 bier_option_list = ['standard', 'long_only','long_trend', 'short_only', 'short_trend', 'trend_only','range_only']
 er_option_list = ['standard', 'trend_only', 'range_only']
 f_trend_option_list = ['standard', 'trend_only', 'range_only']
+pa_option_list = ['standard', 'trend_only', 'range_only']
 # user_list = [(user['user']) for user in app_tables.user_invests.search()]
 
 class Homepage(HomepageTemplate):
@@ -37,6 +38,7 @@ class Homepage(HomepageTemplate):
     self.bier_option_drop_down.items = bier_option_list     
     self.er_option_drop_down.items = er_option_list
     self.f_trend_option_drop_down.items = f_trend_option_list          
+    self.pa_option_drop_down.items = pa_option_list        
 
     self.image_report.visible = False
     self.image_frontier.visible = False
@@ -130,6 +132,15 @@ class Homepage(HomepageTemplate):
       option_selected = self.f_trend_option_drop_down.selected_value
     return option_selected.lower() 
 
+  def get_price_action_option(self):
+    # Initial values for drop-down menu
+    option_selected = 'trend_only'   
+    # Update values in case new field in drop-down is selected
+    if self.pa_option_drop_down.selected_value:
+      option_selected = self.pa_option_drop_down.selected_value
+    return option_selected.lower() 
+
+    
   def get_bier_alt_assets(self):
     asset_list = []
     # Update list with checked assets
@@ -196,6 +207,7 @@ class Homepage(HomepageTemplate):
     dict_options['er_option'] = self.get_er_option() 
     dict_options['bier_alt_option'] = 'standard'      
     dict_options['f_trend_option'] = self.get_f_trend_option()       
+    dict_options['pa_option'] = self.get_price_action_option()    
 
     return dict_options
   
@@ -225,11 +237,13 @@ class Homepage(HomepageTemplate):
     show_ind_returns = self.show_ind_returns_check_box.checked
 
     strategies_selected = self.read_strategies() 
-    options_selected = self.read_options()      
+    options_selected = self.read_options()   
+    print('Strategies: ', strategies_selected)
+    print('Options: ', options_selected)    
 
     # Read the indivudual strategy leverage values and store in a dict
     strategy_lev = self.read_leverage(self.bier_lev.text, self.bier_alt_lev.text, self.er_lev.text, self.gg_lev.text, self.f_trend_lev.text, self.calendar_lev.text, self.pa_lev.text, self.imatrix_lev.text)
-    print(strategy_lev)
+    print('Leverage: ', strategy_lev)
     
     if show_report:
       self.image_report.visible = True     
@@ -253,8 +267,9 @@ class Homepage(HomepageTemplate):
     strategies_selected = self.read_strategies()
     bier_alt_assets_selected = self.get_bier_alt_assets()
     f_trend_assets_selected = self.get_f_trend_assets()
+    price_action_assets_selected = self.get_price_action_assets()   
     
-    anvil.server.call('create_all_strategy_returns', strategies_selected, bier_alt_assets_selected, f_trend_assets_selected)       
+    anvil.server.call('create_all_strategy_returns', strategies_selected, bier_alt_assets_selected, f_trend_assets_selected, price_action_assets_selected)       
     #anvil.server.call('create_all_strategy_returns', er_selected, gg_selected, imatrix_selected, calendar_selected, deribit_selected, bier_selected, bier_alt_selected, bier_alt_assets_selected, f_trend_selected, f_trend_assets_selected)       
 
   
